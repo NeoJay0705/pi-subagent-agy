@@ -1,0 +1,34 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Logs, dumps, temp files
+*.log
+*.dump
+*.tmp-*
+tmp/
+
+# Media and large binaries
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.zip
+*.tar
+*.tar.gz
+*.sqlite
+*.db
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
