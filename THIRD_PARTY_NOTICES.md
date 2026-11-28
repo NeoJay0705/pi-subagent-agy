@@ -3,7 +3,7 @@
 ## pi (earendil-works/pi)
 
 - Source: https://github.com/earendil-works/pi (`packages/coding-agent/examples/extensions/subagent`), version 1.6.1
-- Files: `upstream-base/index.ts`, `upstream-base/agents.ts` (unmodified copies); `extension/index.ts`, `extension/agents.ts` (modified copies)
+- Files: `upstream-base/index.ts`, `upstream-base/agents.ts` (unmodified copies); `subagent/index.ts`, `subagent/agents.ts` (modified copies)
 - License: MIT
 
 ```

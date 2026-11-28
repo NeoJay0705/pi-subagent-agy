@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildAgyAgentFile, createAgyEventProcessor, validateAgyAgent, writeAgyAgentFile } from "../extension/agy-runner.ts";
-import type { AgentConfig } from "../extension/agents.ts";
+import { buildAgyAgentFile, createAgyEventProcessor, validateAgyAgent, writeAgyAgentFile } from "../subagent/agy-runner.ts";
+import type { AgentConfig } from "../subagent/agents.ts";
 
 const sample: AgentConfig = {
 	name: "sample",

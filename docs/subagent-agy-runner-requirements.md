@@ -12,7 +12,7 @@ Let pi's `subagent` tool dispatch selected agents to the local Antigravity CLI (
 - `agy --settings` rejects unknown keys. agy has no CLI flag for an appended system prompt.
 
 ## Requirements
-- R1: Copy `examples/extensions/subagent/{index.ts,agents.ts}` to `extension/` of this repo (`pi-subagent-agy`, a git repo). The launch command changes only `PI_SUBAGENT_SRC` to that directory.
+- R1: Copy `examples/extensions/subagent/{index.ts,agents.ts}` to `subagent/` of this repo (`pi-subagent-agy`, a git repo). The launch command changes only `PI_SUBAGENT_SRC` to that directory.
 - R2: The `subagent` tool interface is unchanged (`agent`, `task`, `tasks`, `chain`, `cwd`, `agentScope`, `confirmProjectAgents`).
 - R3: A pi agent file with `runner: agy` is dispatched to agy. In the given `cwd`, run `agy -p "Task: <task>" --output-format stream-json --dangerously-skip-permissions --agent pi-<name> --model <model>` (the prompt must follow `-p` immediately). The flag makes headless runs never wait for approval, like pi tools, without depending on the user's agy settings. `model` is an agy model id (for example `gemini-3.8-flash-medium`). The reasoning level comes from the model id suffix. Agents without `runner` behave exactly as now.
 - R4: Tool mapping for `runner: agy`: `read`→`read_file`, `bash`→`run_command`, `edit`→`edit_file`, `write`→`write_file`. `grep`/`find`/`ls` are covered by `run_command` and are allowed only when `bash` is also listed. Otherwise the dispatch fails with a clear error.
@@ -21,7 +21,7 @@ Let pi's `subagent` tool dispatch selected agents to the local Antigravity CLI (
 - R7: Abort (Ctrl+C) terminates the agy child process and all of its descendant processes. agy commands run in their own session, and they survive the death of agy (verified).
 - R8: Fail fast with a clear error when `agy` is missing, `model` is missing, or agy exits with a non-success result.
 - R9: Upstream update detection. At session start, compare the installed upstream example files with `upstream-base/` (snapshot taken at copy time, plus `UPSTREAM_VERSION`). If they differ, show a warning notification only. Detection never blocks loading or dispatch. Any detection error (missing path, unreadable file) is ignored silently.
-- R10: Upstream sync is manual, with no script. Diff `upstream-base/` against the new upstream, apply the upstream changes to `extension/`, then replace `upstream-base/` and `UPSTREAM_VERSION`. The procedure is documented in `README.md`.
+- R10: Upstream sync is manual, with no script. Diff `upstream-base/` against the new upstream, apply the upstream changes to `subagent/`, then replace `upstream-base/` and `UPSTREAM_VERSION`. The procedure is documented in `README.md`.
 
 ## Accepted differences from pi subagents
 - agy adds `manage_task` (background command management).

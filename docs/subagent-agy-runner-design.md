@@ -5,7 +5,7 @@ Requirements: `docs/subagent-agy-runner-requirements.md` (R1–R10).
 ## Layout
 ```
 pi-subagent-agy/
-├── extension/
+├── subagent/
 │   ├── index.ts           upstream copy + 2 edits: (1) runner branch in runSingleAgent, (2) session_start upstream check
 │   ├── agents.ts          upstream copy + `runner` field
 │   ├── agy-runner.ts      new: validation, agy agent file write, spawn, event conversion, abort with descendant cleanup
@@ -65,9 +65,9 @@ It has no runtime import from pi packages (type-only imports allowed), so tests 
 ## Acceptance
 | ID | Check | Requirement |
 |---|---|---|
-| A1 | `diff upstream-base/ extension/` shows only the runner branch, the session_start hook, the imports, and the `runner` field | R2, R3 (pi path unchanged) |
+| A1 | `diff upstream-base/ subagent/` shows only the runner branch, the session_start hook, the imports, and the `runner` field | R2, R3 (pi path unchanged) |
 | A2 | The generated agy agent file content is exact for a sample agent | R4, R5 |
 | A3 | Validation errors (project scope, missing model, grep without bash) and an agy `ERROR` result (bad model) give clear `errorMessage` | R8 |
 | A4 | Abort during `sleep` via run_command: agy and the sleep process are gone | R7 |
 | A5 | `changed` when the base differs, `unknown` for a missing installed path, and no throw | R9 |
-| A6 | Real `pi -p --mode json -e extension/index.ts --tools +subagent` dispatches an agy agent that reads a file, runs a command, and writes a file. The output contains the body's marker, and the details have the step messages and usage | R3–R6 |
+| A6 | Real `pi -p --mode json -e subagent/index.ts --tools +subagent` dispatches an agy agent that reads a file, runs a command, and writes a file. The output contains the body's marker, and the details have the step messages and usage | R3–R6 |

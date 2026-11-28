@@ -4,7 +4,7 @@ A copy of pi's example `subagent` extension that can also dispatch agents to the
 
 ## Launch
 ```bash
-PI_SUBAGENT_SRC="/path/to/pi-subagent-agy/extension"
+PI_SUBAGENT_SRC="/path/to/pi-subagent-agy/subagent"
 pi --provider anthropic --model claude-opus-5-5 --thinking high \
   -e "$PI_SUBAGENT_SRC/index.ts" \
   --tools +subagent \
@@ -34,7 +34,7 @@ At session start, a warning appears when the installed upstream example differs 
 To sync:
 1. Run `S="$(npm root -g)/@earendil-works/pi-coding-agent/examples/extensions/subagent"`.
 2. Run `diff -u upstream-base/index.ts "$S/index.ts"` (and the same for `agents.ts`). This shows the upstream changes only.
-3. Apply those changes to `extension/index.ts` and `extension/agents.ts`. Keep the local edits (runner branch, session_start hook, `runner` field).
+3. Apply those changes to `subagent/index.ts` and `subagent/agents.ts`. Keep the local edits (runner branch, session_start hook, `runner` field).
 4. Copy `$S/{index.ts,agents.ts}` to `upstream-base/`, then update `upstream-base/UPSTREAM_VERSION` (`pi --version`).
 5. Run the tests in `tests/`, then commit.
 
@@ -42,4 +42,4 @@ To sync:
 `docs/subagent-agy-runner-{requirements,design,tasks}.md`
 
 ## License
-MIT, see `LICENSE`. `extension/index.ts`, `extension/agents.ts`, and `upstream-base/` are derived from pi's example `subagent` extension (MIT, Copyright (c) 2026 Earendil Inc.). See `THIRD_PARTY_NOTICES.md`.
+MIT, see `LICENSE`. `subagent/index.ts`, `subagent/agents.ts`, and `upstream-base/` are derived from pi's example `subagent` extension (MIT, Copyright (c) 2026 Earendil Inc.). See `THIRD_PARTY_NOTICES.md`.

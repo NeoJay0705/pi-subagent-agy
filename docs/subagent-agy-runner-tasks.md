@@ -2,7 +2,7 @@
 
 | Task | Owner | Scope | Acceptance |
 |---|---|---|---|
-| T0 | main | Baseline copy (`upstream-base/`, `extension/`), `UPSTREAM_VERSION`, docs, README, initial commit | Files match the upstream sha256 |
+| T0 | main | Baseline copy (`upstream-base/`, `subagent/`), `UPSTREAM_VERSION`, docs, README, initial commit | Files match the upstream sha256 |
 | T1 | subagent | `agents.ts` runner field, `agy-runner.ts`, `index.ts` runner branch, tests | A1 (partial), A2, A3, A4 |
 | T2 | subagent | `upstream-check.ts`, session_start hook, test | A1 (final), A5 |
 | T3 | subagent | End-to-end run with real pi | A6 |

@@ -4,8 +4,8 @@ import { lstat, mkdtemp, rm, rmdir } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { runAgyAgent } from "../extension/agy-runner.ts";
-import type { AgentConfig } from "../extension/agents.ts";
+import { runAgyAgent } from "../subagent/agy-runner.ts";
+import type { AgentConfig } from "../subagent/agents.ts";
 
 const agentsDir = join(homedir(), ".gemini/config/agents");
 const cwd = await mkdtemp("/tmp/pi-agy-integration-");

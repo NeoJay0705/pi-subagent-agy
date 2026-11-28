@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkUpstream } from "../extension/upstream-check.ts";
+import { checkUpstream } from "../subagent/upstream-check.ts";
 
 function check(label: string, run: () => void): void {
 	try {
